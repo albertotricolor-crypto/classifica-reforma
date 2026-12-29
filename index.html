@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classifica Reforma — CST e cClassTrib em lote para contadores</title>
+<meta name="description" content="Classifique milhares de produtos de uma vez: CST e cClassTrib de IBS/CBS com base na LC 214/2025, exportação pronta para o ERP e auditoria de XML.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Classifica<span>Reforma</span></div>
+  <nav><a href="#sistema">Sistema</a><a href="#planos">Planos</a><a href="#como">Como funciona</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Contador, quantos produtos ainda faltam classificar na carteira dos seus clientes?</h1>
+  <p>Um supermercado tem milhares de itens. Em 2027 a CBS vale de verdade e cada nota precisa sair com CST e cClassTrib certos. Cole a lista, classifique em lote e entregue o cadastro pronto para o ERP do cliente.</p>
+  <a class="cta" href="#sistema">Testar agora com a lista de exemplo</a>
+  <p class="mini">Base: LC 214/2025 (Anexos I, VII e XV) · CST/cClassTrib da tabela oficial · CBS 2027 de 10,4% + IBS de 0,1%</p>
+</section>
+
+<section id="sistema" class="card">
+  <h2>Classificação em lote</h2>
+  <p>Cole sua lista (produto; NCM; preço base) ou importe um CSV. Uma linha por produto.</p>
+  <textarea id="entrada" rows="9" placeholder="produto;ncm;preco&#10;Arroz 5 kg;1006.30.21;28,00"></textarea>
+  <div class="acoes">
+    <button id="btn-classificar">Classificar em lote</button>
+    <button id="btn-exemplo" class="sec">Carregar exemplo (supermercado)</button>
+    <label class="sec file">Importar CSV<input type="file" id="arquivo" accept=".csv,.txt" hidden></label>
+    <button id="btn-csv" class="sec" disabled>Exportar CSV p/ ERP</button>
+  </div>
+  <div id="resumo" class="resumo"></div>
+  <div class="tabela-wrap"><table id="tabela"></table></div>
+  <p class="mini">CONFERIR = o código sozinho não decide (descritivo legal, receita ou item fora da base). Nunca presuma benefício nem alíquota cheia nesses itens. Material de apoio: não substitui o contador nem a tabela oficial vigente de cClassTrib/CST. Simples Nacional dentro do DAS não usa estas faixas.</p>
+</section>
+
+<section class="card">
+  <h2>Auditoria de XML de saída</h2>
+  <p>Cole o XML da NF-e/NFC-e e confira se o grupo IBS/CBS está presente e se CST e cClassTrib combinam (divergência gera a rejeição 1024).</p>
+  <textarea id="xml" rows="5" placeholder="Cole o XML aqui..."></textarea>
+  <div class="acoes"><button id="btn-xml">Auditar XML</button>
+  <button id="btn-xml-exemplo" class="sec">Exemplo com erro</button></div>
+  <div id="xml-resultado" class="resumo"></div>
+</section>
+
+<section id="como" class="card">
+  <h2>Como funciona</h2>
+  <ol>
+    <li><strong>Importe</strong> a planilha de produtos do cliente (CSV ou colando a lista).</li>
+    <li><strong>Revise</strong> as sugestões: tratamento, CST, cClassTrib, base legal e itens marcados CONFERIR.</li>
+    <li><strong>Exporte</strong> o CSV pronto para importar no ERP/PDV do cliente.</li>
+    <li><strong>Audite</strong> os XMLs de saída para pegar incompatibilidade antes da rejeição.</li>
+  </ol>
+</section>
+
+<section id="planos" class="card">
+  <h2>Planos de assinatura mensal</h2>
+  <div class="planos">
+    <div class="plano">
+      <h3>Essencial</h3><p class="preco">R$ 49,90<span>/mês</span></p>
+      <ul><li>Até 500 produtos/mês</li><li>Classificação em lote + CSV p/ ERP</li><li>1 usuário</li></ul>
+      <a class="cta" data-checkout="essencial" href="#planos">Assinar</a>
+    </div>
+    <div class="plano destaque">
+      <h3>Escritório</h3><p class="preco">R$ 99,90<span>/mês</span></p>
+      <ul><li>Até 5.000 produtos/mês</li><li>Auditoria de XML ilimitada</li><li>Até 5 usuários</li><li>Carteira de clientes separada</li></ul>
+      <a class="cta" data-checkout="escritorio" href="#planos">Assinar</a>
+    </div>
+    <div class="plano">
+      <h3>Carteira</h3><p class="preco">R$ 199,90<span>/mês</span></p>
+      <ul><li>Produtos ilimitados*</li><li>Usuários ilimitados</li><li>Atualização da base a cada nova versão da tabela oficial</li></ul>
+      <a class="cta" data-checkout="carteira" href="#planos">Assinar</a>
+    </div>
+  </div>
+  <p class="mini">* Uso justo. 7 dias de garantia. Cancele quando quiser. Pagamento via Kiwify (Pix, cartão ou boleto).</p>
+</section>
+
+<footer>Classifica Reforma — ferramenta de apoio à classificação fiscal. Confira sempre a tabela oficial vigente e valide com o responsável técnico do escritório.</footer>
+
+<script src="app.js"></script>
+<script>
+const EXEMPLO = `produto;ncm;preco
+Arroz branco 5 kg;1006.30.21;28,00
+Feijão carioca 1 kg;0713.33.19;9,00
+Pão francês (un.);1905.90.90;1,00
+Pão de forma (pacote);1905.90.10;8,00
+Biscoito recheado;1905.31.00;4,50
+Óleo de soja 900 ml;1507.90.11;7,50
+Leite integral 1 L;0401.20.10;5,50
+Banana prata (kg);0803.90.00;6,00
+Ovos brancos (dúzia);0407.21.00;11,00
+Refrigerante 2 L;2202.10.00;10,00
+Sabão em pó 1 kg;3402.20.00;14,00
+Produto novo sem cadastro;9999.99.99;50,00`;
+let resultados = [];
+const $ = id => document.getElementById(id);
+const brl = v => v===null||v===undefined ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const rotulo = {ZERO:"Alíquota zero", RED60:"Redução de 60%", CHEIA:"Alíquota cheia", CONFERIR:"CONFERIR"};
+
+function render(){
+  const r = resumo(resultados);
+  $("resumo").innerHTML = resultados.length ?
+    `<span class="tag zero">${r.ZERO} zero</span><span class="tag red">${r.RED60} redução 60%</span>`+
+    `<span class="tag cheia">${r.CHEIA} cheia</span><span class="tag conf">${r.CONFERIR} conferir</span>`+
+    `<span class="tag">${r.conferirDescritivo} marcados p/ conferência</span>`+
+    `<span class="tag">CBS+IBS estimado: ${brl(r.somaCbs+r.somaIbs)}</span>` : "";
+  $("tabela").innerHTML = resultados.length ?
+    "<tr><th>Produto</th><th>NCM</th><th>Tratamento</th><th>CST</th><th>cClassTrib</th><th>Preço base</th><th>CBS+IBS 2027</th><th>Conferir</th><th>Base legal</th></tr>" +
+    resultados.map(x=>`<tr class="${x.tratamento.toLowerCase()}"><td>${x.produto}</td><td>${x.digitos}</td>`+
+      `<td>${rotulo[x.tratamento]}</td><td>${x.cst||"—"}</td><td>${x.cClassTrib||"—"}</td>`+
+      `<td>${brl(x.preco)}</td><td>${brl(x.total)}</td><td>${x.conferir}</td><td class="base">${x.base}</td></tr>`).join("")
+    : "";
+  $("btn-csv").disabled = !resultados.length;
+}
+$("btn-exemplo").onclick = () => { $("entrada").value = EXEMPLO; $("btn-classificar").click(); };
+$("btn-classificar").onclick = () => {
+  resultados = parseLote($("entrada").value).map(i => classificar(i.produto, i.ncm, i.preco));
+  render();
+  if (!resultados.length) $("resumo").textContent = "Nenhum item reconhecido. Use: produto; NCM; preço — um por linha.";
+};
+$("arquivo").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { $("entrada").value = t; $("btn-classificar").click(); });
+};
+$("btn-csv").onclick = () => {
+  const blob = new Blob(["\ufeff"+paraCsv(resultados)], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "classificacao-ibs-cbs.csv"; a.click();
+};
+$("btn-xml-exemplo").onclick = () => {
+  $("xml").value = "<nfeProc><NFe><infNFe><det><imposto><IBSCBS><CST>200</CST><cClassTrib>200003</cClassTrib></IBSCBS></imposto></det>" +
+    "<det><imposto><IBSCBS><CST>000</CST><cClassTrib>200003</cClassTrib></IBSCBS></imposto></det></infNFe></NFe></nfeProc>";
+  $("btn-xml").click();
+};
+$("btn-xml").onclick = () => {
+  const r = auditarXml($("xml").value);
+  $("xml-resultado").innerHTML = r.aviso ? `<span class="tag conf">${r.aviso}</span>` :
+    r.itens.map(i=>`<span class="tag ${i.ok?"zero":"cheia"}">Item ${i.item}: CST ${i.cst} × cClassTrib ${i.cClassTrib}${i.ok?" ✓":" — "+i.problema}</span>`).join("") +
+    `<span class="tag">${r.erros} erro(s) em ${r.itens.length} item(ns)</span>`;
+};
+</script>
+</body>
+</html>
